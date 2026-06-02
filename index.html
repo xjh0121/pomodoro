@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>番茄钟 - Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🍅 番茄钟</h1>
+
+        <!-- 模式切换 -->
+        <div class="mode-tabs">
+            <button class="mode-btn active" data-mode="work">专注</button>
+            <button class="mode-btn" data-mode="shortBreak">短休息</button>
+            <button class="mode-btn" data-mode="longBreak">长休息</button>
+        </div>
+
+        <!-- 计时器圆环 -->
+        <div class="timer-ring">
+            <svg viewBox="0 0 200 200">
+                <circle class="ring-bg" cx="100" cy="100" r="90" />
+                <circle class="ring-progress" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="timer-display">
+                <span class="time" id="timeDisplay">25:00</span>
+                <span class="status" id="statusLabel">准备开始</span>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn">
+                <span class="btn-icon">▶</span> 开始
+            </button>
+            <button class="btn btn-secondary" id="resetBtn">
+                <span class="btn-icon">↺</span> 重置
+            </button>
+        </div>
+
+        <!-- 番茄计数 -->
+        <div class="session-info">
+            <span>本轮番茄</span>
+            <span class="tomato-count" id="tomatoCount">0</span>
+            <span class="total-label">今日完成: <strong id="todayCount">0</strong> 个</span>
+        </div>
+
+        <!-- 提示文字 -->
+        <p class="tip">每完成 4 个番茄自动进入长休息</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

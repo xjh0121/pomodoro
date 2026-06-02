@@ -1,0 +1,236 @@
+/* ========== 全局 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+    background: #0f0f0f;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ========== 容器 ========== */
+.container {
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    padding: 2rem 1.5rem;
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+/* ========== 模式切换 ========== */
+.mode-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 2rem;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 0.6rem 0.4rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #888;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.mode-btn.active {
+    background: #e74c3c;
+    color: #fff;
+    font-weight: 600;
+}
+
+.mode-btn:hover:not(.active) {
+    color: #ccc;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* 不同模式激活色 */
+.mode-btn[data-mode="shortBreak"].active {
+    background: #27ae60;
+}
+
+.mode-btn[data-mode="longBreak"].active {
+    background: #2980b9;
+}
+
+/* ========== 计时圆环 ========== */
+.timer-ring {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 2rem;
+}
+
+.timer-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: #1a1a1a;
+    stroke-width: 8;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: #e74c3c;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 565.48;  /* 2 * π * 90 */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s linear, stroke 0.3s;
+}
+
+/* 不同模式圆环颜色 */
+.ring-progress.work { stroke: #e74c3c; }
+.ring-progress.shortBreak { stroke: #27ae60; }
+.ring-progress.longBreak { stroke: #2980b9; }
+
+.timer-display {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.time {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.status {
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 0.3rem;
+}
+
+/* ========== 按钮 ========== */
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #c0392b;
+}
+
+.btn-primary.pause {
+    background: #f39c12;
+}
+
+.btn-secondary {
+    background: #1a1a1a;
+    color: #ccc;
+    border: 1px solid #333;
+}
+
+.btn-secondary:hover {
+    background: #252525;
+    color: #fff;
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+/* ========== 番茄计数 ========== */
+.session-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.tomato-count {
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.total-label {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid #333;
+}
+
+.total-label strong {
+    color: #e74c3c;
+}
+
+/* ========== 提示 ========== */
+.tip {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 480px) {
+    .timer-ring {
+        width: 240px;
+        height: 240px;
+    }
+
+    .time {
+        font-size: 3rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+    }
+}
